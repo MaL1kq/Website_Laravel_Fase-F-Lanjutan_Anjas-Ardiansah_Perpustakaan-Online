@@ -18,6 +18,29 @@
 </div>
 
 <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- Direct WhatsApp Contact Card -->
+    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg shadow-emerald-600/20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex items-start sm:items-center space-x-4">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0 border border-white/20">
+                <i class="fa-brands fa-whatsapp text-2xl text-white"></i>
+            </div>
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-100">Respon Cepat via WhatsApp</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Hubungi Admin Secara Langsung</h2>
+                <p class="text-xs text-emerald-50/90 mt-1">
+                    Klik tombol di samping untuk terhubung langsung ke WhatsApp Admin (<span class="font-mono font-bold">{{ config('services.whatsapp.display') }}</span>).
+                </p>
+            </div>
+        </div>
+        <a href="https://wa.me/{{ config('services.whatsapp.number') }}?text={{ urlencode('Halo Admin PerpusDigital, saya ingin bertanya atau konfirmasi terkait layanan perpustakaan.') }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 font-bold text-xs shadow-md transition flex items-center justify-center space-x-2 flex-shrink-0">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Chat WhatsApp Sekarang</span>
+        </a>
+    </div>
+
     <!-- Formulir Pesan Card -->
     <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm">
         <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
@@ -100,8 +123,12 @@
                 @error('pesan') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
             </div>
 
-            <div class="pt-2 flex items-center justify-end">
-                <button type="submit" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-200 transition duration-150 flex items-center">
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                <button type="button" onclick="kirimViaWhatsApp()" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-lg shadow-emerald-200 transition duration-150 flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Kirim via WhatsApp</span>
+                </button>
+                <button type="submit" class="px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-200 transition duration-150 flex items-center justify-center">
                     <span>Kirim Pesan ke Admin</span>
                     <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
                 </button>
@@ -169,4 +196,29 @@
         </div>
     @endauth
 </div>
+
+@push('scripts')
+<script>
+    function kirimViaWhatsApp() {
+        const nama = document.getElementById('nama')?.value.trim() || '-';
+        const email = document.getElementById('email')?.value.trim() || '-';
+        const noTelepon = document.getElementById('no_telepon')?.value.trim() || '-';
+        const subjek = document.getElementById('subjek')?.value.trim() || 'Pertanyaan Umum';
+        const pesan = document.getElementById('pesan')?.value.trim();
+
+        const waNumber = '{{ config('services.whatsapp.number') }}';
+        let text = `Halo Admin PerpusDigital,\n`;
+        text += `Nama: ${nama}\n`;
+        text += `Email: ${email}\n`;
+        if (noTelepon !== '-') {
+            text += `No. HP: ${noTelepon}\n`;
+        }
+        text += `Subjek: ${subjek}\n\n`;
+        text += pesan ? `Pesan:\n${pesan}` : 'Saya ingin bertanya terkait layanan perpustakaan dan pemesanan buku.';
+
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+</script>
+@endpush
 @endsection

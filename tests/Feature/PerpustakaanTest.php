@@ -560,5 +560,21 @@ class PerpustakaanTest extends TestCase
         $this->assertEquals('diproses', $fresh->status);
         $this->assertEquals('sudah_dibayar', $fresh->status_pembayaran);
     }
+
+    public function test_fitur_whatsapp_terhubung_ke_kontak_admin_pada_halaman_contact_dan_floating_button(): void
+    {
+        $responseHome = $this->get(route('home'));
+        $responseHome->assertStatus(200);
+        $responseHome->assertSee('https://wa.me/6281299598145', false);
+        $responseHome->assertSee('WhatsApp Admin');
+        $responseHome->assertSee('Contact Admin');
+
+        $responseContact = $this->get(route('contact'));
+        $responseContact->assertStatus(200);
+        $responseContact->assertSee('https://wa.me/6281299598145', false);
+        $responseContact->assertSee('0812-9959-8145');
+        $responseContact->assertSee('Chat WhatsApp Sekarang');
+        $responseContact->assertSee('Kirim via WhatsApp');
+    }
 }
 

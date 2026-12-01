@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'number' => env('ADMIN_WHATSAPP_NUMBER', '6281299598145'),
+        'display' => env('ADMIN_WHATSAPP_DISPLAY', '0812-9959-8145'),
+    ],
+
 ];
