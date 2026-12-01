@@ -270,9 +270,17 @@ function renderFooter(activePage = '') {
         </div>
     </footer>
 
-    <!-- Floating Quick Contact / Chat Admin Button -->
+    <!-- Floating Quick Contact & WhatsApp Admin Buttons -->
     ${(!user || user.role !== 'admin') && activePage !== 'contact' && activePage !== 'login' && activePage !== 'register' ? `
-    <div class="fixed bottom-6 right-6 z-40 group">
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-2.5">
+        <a href="https://wa.me/6281299598145?text=${encodeURIComponent('Halo Admin PerpusDigital, saya ingin bertanya mengenai layanan perpustakaan dan pemesanan buku.')}"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Chat WhatsApp Admin (0812-9959-8145)"
+           class="flex items-center space-x-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 hover:scale-105 transition-all">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span class="text-xs font-bold hidden sm:inline-block">WhatsApp Admin</span>
+        </a>
         <a href="contact.html" class="flex items-center space-x-2.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-full shadow-xl shadow-indigo-600/30 hover:scale-105 transition-all">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
             <i class="fa-solid fa-headset text-base"></i>
